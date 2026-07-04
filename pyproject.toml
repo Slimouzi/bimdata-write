@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bimdata-write"
+version = "0.1.0"
+description = "Noyau d'écriture BIMData : client write config-agnostique (classifications, psets, BCF/Smart Views) avec méthodes nommées."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+    { name = "Stanislas Limouzi", email = "stanislas@bimdata.io" },
+]
+dependencies = [
+    # Hérite la lecture (auth/session/transport GET) de bimdata-read, qui apporte
+    # bim-core transitivement. Ni bimdata-read ni bim-core ne sont sur PyPI :
+    # résolus via [tool.uv.sources] (tags Git).
+    "bimdata-read>=0.1.0,<0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.uv.sources]
+bimdata-read = { git = "https://github.com/Slimouzi/bimdata-read.git", tag = "bimdata-read-v0.1.0" }
+bim-core = { git = "https://github.com/Slimouzi/bim-core.git", tag = "bim-core-v0.1.0" }
+
+[tool.setuptools.packages.find]
+include = ["bimdata_write*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
