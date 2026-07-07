@@ -51,6 +51,18 @@ class BIMDataWriteClient(BIMDataReadClient):
         except Exception:
             return resp.text
 
+    def _delete(self, path: str, timeout: int | None = None) -> None:
+        """DELETE authentifié (204 No Content attendu).
+
+        Raises:
+            BIMDataAuthError: Statut 401/403.
+            requests.HTTPError: Autres statuts 4xx/5xx.
+        """
+        resp = self.session.delete(self._url(path), timeout=(timeout or self.timeout))
+        if resp.status_code in (401, 403):
+            raise BIMDataAuthError(f"BIMData {resp.status_code} on {path}")
+        resp.raise_for_status()
+
     # ── Classifications ──────────────────────────────────────────────────────
 
     def create_classification(self, *, name: str, notation: str, title: str | None = None) -> dict:
@@ -117,3 +129,17 @@ class BIMDataWriteClient(BIMDataReadClient):
             payload,
             timeout=240,
         )
+
+    def delete_bcf_topic(self, guid: str) -> None:
+        """Supprime un BCF topic par ``guid``.
+
+        ``DELETE /bcf/2.1/projects/{project}/topics/{guid}``. Une Smart View
+        **est** un topic BCF (``format=bimdata-smartview``) : elle se supprime par
+        le même endpoint (cf. :meth:`delete_smart_view`).
+        """
+        self._delete(f"/bcf/2.1/projects/{self.project_id}/topics/{guid}")
+
+    def delete_smart_view(self, guid: str) -> None:
+        """Supprime une Smart View par ``guid`` — même ressource/endpoint qu'un
+        topic BCF (alias sémantique de :meth:`delete_bcf_topic`)."""
+        self.delete_bcf_topic(guid)

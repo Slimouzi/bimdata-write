@@ -34,6 +34,10 @@ class _FakeSession:
         self.calls.append({"url": url, "json": json, "timeout": timeout})
         return self._resp
 
+    def delete(self, url, timeout=None):
+        self.calls.append({"method": "DELETE", "url": url, "timeout": timeout})
+        return self._resp
+
 
 def _client(resp=None):
     c = BIMDataWriteClient(
@@ -54,9 +58,34 @@ def test_is_read_client_subclass_with_read_and_write():
         "assign_classification_elements",
         "write_element_propertyset",
         "create_bcf_full_topic",
+        "delete_bcf_topic",
+        "delete_smart_view",
         "_post",
+        "_delete",
     ):
         assert name in vars(BIMDataWriteClient)
+
+
+def test_delete_bcf_topic_url():
+    c = _client(_FakeResp(status_code=204, content=b""))
+    assert c.delete_bcf_topic("abc-guid") is None
+    assert c.session.calls[-1] == {
+        "method": "DELETE",
+        "url": "https://api.bimdata.io/bcf/2.1/projects/2/topics/abc-guid",
+        "timeout": 60,
+    }
+
+
+def test_delete_smart_view_uses_same_topic_endpoint():
+    c = _client(_FakeResp(status_code=204, content=b""))
+    c.delete_smart_view("sv-guid")
+    assert c.session.calls[-1]["url"].endswith("/bcf/2.1/projects/2/topics/sv-guid")
+
+
+def test_delete_auth_error_homogeneous():
+    c = _client(_FakeResp(status_code=403))
+    with pytest.raises(BIMDataAuthError):
+        c.delete_bcf_topic("x")
 
 
 def test_create_classification_url_and_payload():
