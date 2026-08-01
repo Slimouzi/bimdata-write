@@ -16,7 +16,7 @@ dependencies = [
     # Hérite la lecture (auth/session/transport GET) de bimdata-read, qui apporte
     # bim-core transitivement. Ni bimdata-read ni bim-core ne sont sur PyPI :
     # résolus via [tool.uv.sources] (tags Git).
-    "bimdata-read>=0.1.0,<0.2",
+    "bimdata-read>=0.1.6,<0.2",
 ]
 
 [project.optional-dependencies]
@@ -25,7 +25,7 @@ dev = [
 ]
 
 [tool.uv.sources]
-bimdata-read = { git = "https://github.com/Slimouzi/bimdata-read.git", tag = "bimdata-read-v0.1.5" }
+bimdata-read = { git = "https://github.com/Slimouzi/bimdata-read.git", tag = "bimdata-read-v0.1.6" }
 bim-core = { git = "https://github.com/Slimouzi/bim-core.git", tag = "bim-core-v0.2.0" }
 
 [tool.setuptools.packages.find]
