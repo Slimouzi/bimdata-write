@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import pytest
 import requests
+
 from bimdata_write import BIMDataAuthError, BIMDataWriteClient
 
 
