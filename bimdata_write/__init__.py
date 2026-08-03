@@ -12,4 +12,4 @@ from .client import BIMDataAuthError, BIMDataWriteClient
 
 __all__ = ["BIMDataWriteClient", "BIMDataAuthError"]
 
-__version__ = "0.1.4"
+__version__ = "0.1.5"

@@ -26,8 +26,8 @@ publiés sur PyPI).
 ## Installation (dev)
 
 ```bash
-pip install "git+https://github.com/Slimouzi/bim-core.git@bim-core-v0.1.0"
-pip install "git+https://github.com/Slimouzi/bimdata-read.git@bimdata-read-v0.1.0"
+pip install "git+https://github.com/Slimouzi/bim-core.git@bim-core-v0.3.0"
+pip install "git+https://github.com/Slimouzi/bimdata-read.git@bimdata-read-v0.1.7"
 pip install -e /path/to/bimdata-write
 ```
 

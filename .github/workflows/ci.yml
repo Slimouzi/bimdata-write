@@ -38,8 +38,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       # bim-core / bimdata-read ne sont pas sur PyPI : préinstaller leurs tags.
-      - run: pip install "git+https://github.com/Slimouzi/bim-core.git@bim-core-v0.2.0"
-      - run: pip install "git+https://github.com/Slimouzi/bimdata-read.git@bimdata-read-v0.1.6"
+      - run: pip install "git+https://github.com/Slimouzi/bim-core.git@bim-core-v0.3.0"
+      - run: pip install "git+https://github.com/Slimouzi/bimdata-read.git@bimdata-read-v0.1.7"
       - run: python -m pip install --upgrade pip
       - run: pip install -e ".[dev]"
       - run: pytest tests -q
